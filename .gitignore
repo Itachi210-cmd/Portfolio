@@ -44,3 +44,10 @@ package-lock.json
 # ================================
 /dist/
 /build/
+
+# ================================
+# Personal Assets (Excluded from Repo)
+# ================================
+photo.jpg
+Sujal_Kate_Resume.pdf
+

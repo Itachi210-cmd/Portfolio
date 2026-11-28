@@ -4,657 +4,824 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sujal Kate | AI Automation & Full Stack Developer</title>
+    <title>Sujal Kate — AI Automation & Full Stack Developer</title>
     <meta name="description"
-        content="Portfolio of Sujal Kate, AI Automation & Full Stack Developer specializing in Next.js, Flutter, FastAPI, Python, Data Analytics, and Cloud Optimization.">
+        content="Developer portfolio of Sujal Kate, AI Automation & Full Stack Developer specializing in Next.js, Flutter, FastAPI, Python, Data Analytics, and Cloud Optimization.">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Sujal Kate | AI Automation & Full Stack Developer">
+    <meta property="og:title" content="Sujal Kate — AI Automation & Full Stack Developer">
     <meta property="og:description"
-        content="Full Stack & AI Developer passionate about building high-performance web, mobile apps, and data systems. Explore my projects and experience.">
-    <meta property="og:image" content="photo.jpeg">
+        content="Developer portfolio of Sujal Kate. Full Stack & AI Developer passionate about building high-performance web, mobile apps, and data systems.">
+    <meta property="og:image" content="photo.jpg">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Montserrat & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <!-- Font Awesome -->
+    <!-- Font Awesome 5 / 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ===== FIXED 3D BACKGROUND CANVAS ===== -->
+    <!-- ===== 3D BACKGROUND CANVAS (Preserved for Three.js API bridge) ===== -->
     <canvas id="three-canvas" aria-hidden="true"></canvas>
 
-    <!-- ===== CLEAN NAVBAR ===== -->
+    <!-- ===== MINIMAL DEVELOPERFOLIO NAVBAR ===== -->
     <header id="header">
-        <nav class="navbar">
-            <a href="#hero" class="logo">
-                <span class="logo-mark">SK</span>
-                <span class="logo-text">Sujal<span>.dev</span></span>
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="#hero" class="logo" aria-label="Sujal Kate home">
+                <span class="logo-signature">Sujal Kate</span>
             </a>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#about" class="nav-link" data-section="about">About</a></li>
                 <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
                 <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
                 <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
-                <li><a href="#contact" class="btn-primary nav-contact">Get In Touch</a></li>
+                <li><a href="#contact" class="btn-primary nav-contact">Contact me</a></li>
             </ul>
             <div class="header-controls">
-                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                    <i class="fas fa-bars"></i>
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </nav>
     </header>
 
-    <!-- ===== MOBILE MENU ===== -->
+    <!-- ===== MOBILE MENU DRAWER ===== -->
     <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
-    <div class="mobile-menu" id="mobile-menu">
-        <button class="close-menu" id="close-menu" aria-label="Close menu"><i class="fas fa-times"></i></button>
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+        <div class="mobile-menu-header">
+            <span class="mobile-menu-logo">Sujal Kate</span>
+            <button class="close-menu" id="close-menu" aria-label="Close menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
         <ul class="mobile-nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#about"><span>01</span> About</a></li>
+            <li><a href="#skills"><span>02</span> Skills</a></li>
+            <li><a href="#projects"><span>03</span> Projects</a></li>
+            <li><a href="#certifications"><span>04</span> Certifications</a></li>
+            <li><a href="#contact"><span>05</span> Contact</a></li>
         </ul>
+        <div class="mobile-menu-footer">
+            <a href="Sujal_Kate_Resume.pdf" class="btn-resume-mobile" download="Sujal_Kate_Resume.pdf">
+                <i class="fas fa-arrow-down" aria-hidden="true"></i> Download resume
+            </a>
+            <div class="mobile-socials">
+                <a href="https://github.com/Itachi210-cmd" target="_blank" rel="noopener noreferrer" class="social-pill github" aria-label="GitHub">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/sujal-kate-63674b37a" target="_blank" rel="noopener noreferrer" class="social-pill linkedin" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:katesujal36@gmail.com" class="social-pill mail" aria-label="Email">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
     </div>
 
-    <!-- ===== HERO SECTION ===== -->
-    <section id="hero" class="zone-section" data-zone="hero">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <p class="greeting"><span class="badge-accent pixel-font">PLAYER 01</span> 👋 Hello, I'm</p>
-                <h1>Sujal Kate</h1>
-                <h2 class="typing-wrapper">
-                    <span class="static-role">I'm an </span>
-                    <span class="typed-text" id="typed-text"></span><span class="cursor-blink">|</span>
-                </h2>
-                <p class="tagline">Building intelligent, scalable full-stack web, mobile, and data solutions with precision and passion.</p>
-                <div class="hero-btns">
-                    <a href="#projects" class="btn-primary">View Projects</a>
-                    <a href="#contact" class="btn-secondary">Hire Me</a>
-                    <a href="Sujal_Kate_CV (1).docx" class="btn-resume" id="download-resume" download="Sujal_Kate_CV.docx">
-                        <i class="fas fa-download"></i> Resume
-                    </a>
-                </div>
-                <div class="hero-social">
-                    <a href="https://github.com/Itachi210-cmd" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/sujal-kate-63674b37a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:katesujal36@gmail.com" aria-label="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
+    <main id="main-content">
+        <!-- ===== HERO SECTION ===== -->
+        <section id="hero" class="zone-section hero-section" data-zone="hero">
+            <div class="container hero-container">
+                <div class="hero-grid">
+                    <!-- Left Column: Calm Editorial Intro & Actions -->
+                    <div class="hero-text">
+                        <p class="hero-eyebrow">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            Mumbai, Maharashtra · Available for software &amp; AI roles
+                        </p>
+                        <h1 class="hero-title">
+                            Sujal Shyam Kate
+                        </h1>
+                        <div class="typing-wrapper">
+                            <span class="typed-text" id="typed-text">Full Stack &amp; AI Automation Developer</span><span class="cursor-blink" aria-hidden="true">|</span>
+                        </div>
+                        <p class="tagline">
+                            Building scalable web and mobile applications with React, Next.js, Flutter, Node.js, and FastAPI, alongside real-time WebSockets and Dockerized cloud deployments.
+                        </p>
+                        <div class="hero-btns">
+                            <a href="#projects" class="btn-primary">
+                                View projects <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="Sujal_Kate_Resume.pdf" class="btn-secondary" id="download-resume" download="Sujal_Kate_Resume.pdf">
+                                <i class="fas fa-arrow-down" aria-hidden="true"></i> Download resume
+                            </a>
+                        </div>
+                        <div class="hero-social">
+                            <a href="https://github.com/Itachi210-cmd" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/sujal-kate-63674b37a" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:katesujal36@gmail.com" class="social-link" aria-label="Email">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <span>Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Clean Portrait Card (No floating badge clutter) -->
+                    <div class="hero-visual">
+                        <div class="hero-portrait-card">
+                            <div class="portrait-frame">
+                                <img src="photo.jpg" alt="Sujal Shyam Kate" class="avatar-photo"
+                                    onerror="this.style.display='none'; document.querySelector('.avatar-initials').style.display='flex';">
+                                <span class="avatar-initials" style="display:none;">SK</span>
+                            </div>
+                            <div class="portrait-caption">
+                                <span class="caption-name">Sujal Kate</span>
+                                <span class="caption-role">Full Stack &amp; AI Engineer</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <!-- Hero Avatar -->
-            <div class="hero-avatar">
-                <div class="avatar-ring">
-                    <div class="avatar-inner">
-                        <img src="photo.jpeg" alt="Sujal Kate" class="avatar-photo"
-                            onerror="this.style.display='none'; document.querySelector('.avatar-initials').style.display='flex';">
-                        <span class="avatar-initials" style="display:none;">SK</span>
-                    </div>
-                </div>
-                <div class="floating-badge badge-1">
-                    <i class="fab fa-flutter"></i> Flutter
-                </div>
-                <div class="floating-badge badge-2">
-                    <i class="fab fa-react"></i> Next.js 14
-                </div>
-                <div class="floating-badge badge-3">
-                    <i class="fas fa-bolt"></i> FastAPI / Python
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===== ABOUT SECTION ===== -->
-    <section id="about" class="zone-section" data-zone="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag pixel-font">// BACKSTORY</span>
-                <h2 class="section-title">About Me</h2>
-            </div>
-            <div class="about-content animate-on-scroll">
-                <p>
-                    I am an <span class="highlight">AI Automation & Full Stack Developer</span> and Computer Science graduate with hands-on experience in full-stack web and mobile development, backend microservices, data analysis, and AI-integrated applications. Skilled in building interactive user interfaces, analyzing data using Python, Excel, and Power BI, and deploying resilient cloud systems.
-                </p>
-                <p>
-                    My experience covers developing responsive web platforms, cross-platform Flutter applications, and data exploration dashboards with clean, efficient code. I strive to combine analytical rigor with modern design to build impactful digital products that solve real-world problems.
-                </p>
+        <!-- ===== ABOUT SECTION ===== -->
+        <section id="about" class="zone-section about-section" data-zone="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">01 / Background</span>
+                    <h2 class="section-title">About me</h2>
+                </div>
 
-                <!-- Education & Experience Cards Grid -->
-                <div class="about-cards-grid">
-                    <!-- Education 1: M.Sc. CS -->
-                    <div class="info-card glass-card">
-                        <div class="info-card-header">
-                            <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
-                            <span class="badge-status pursuing pixel-font">PURSUING</span>
+                <div class="about-editorial-grid">
+                    <!-- Left Column: Bio Narrative & Education -->
+                    <div class="about-left-col">
+                        <div class="about-narrative">
+                            <p class="lead-text">
+                                I am <span class="text-accent">Sujal Shyam Kate</span>, a Full Stack Developer and AI Automation specialist with hands-on experience in JavaScript, TypeScript, Python, and Dart.
+                            </p>
+                            <p>
+                                Skilled in building scalable web and mobile applications using React, Next.js, Flutter, Node.js, and FastAPI, alongside real-time WebSockets, Server-Sent Events (SSE), REST APIs, and Dockerized cloud deployments on Render and Vercel.
+                            </p>
                         </div>
-                        <h3>Master of Science (M.Sc. CS)</h3>
-                        <p class="institution">Annasaheb Vartak College, Vasai</p>
-                        <span class="card-year">2026 – 2028 (Expected)</span>
-                    </div>
 
-                    <!-- Education 2: B.Sc. CS -->
-                    <div class="info-card glass-card">
-                        <div class="info-card-header">
-                            <div class="info-icon"><i class="fas fa-university"></i></div>
-                            <span class="badge-status completed pixel-font">GRADUATED</span>
-                        </div>
-                        <h3>B.Sc. Computer Science</h3>
-                        <p class="institution">Shankar Narayan College of Arts & Commerce, Mumbai</p>
-                        <div class="edu-meta">
-                            <span class="card-year">2023 – 2026</span>
-                            <span class="cgpa-pill">CGPA: 7.95 / 10</span>
+                        <div class="about-group-block">
+                            <h3 class="about-group-label">Education</h3>
+                            <div class="about-edu-list">
+                                <!-- Education 1: M.Sc. CS -->
+                                <div class="info-card">
+                                    <div class="info-card-header">
+                                        <span class="card-kicker">Master of Science (M.Sc. CS)</span>
+                                        <span class="status-pill pursuing">Pursuing</span>
+                                    </div>
+                                    <p class="institution">Annasaheb Vartak College, Vasai</p>
+                                    <div class="edu-meta">
+                                        <span class="card-year">2026 – 2028 (Expected)</span>
+                                    </div>
+                                </div>
+
+                                <!-- Education 2: B.Sc. CS -->
+                                <div class="info-card">
+                                    <div class="info-card-header">
+                                        <span class="card-kicker">B.Sc. Computer Science</span>
+                                        <span class="status-pill completed">Graduated</span>
+                                    </div>
+                                    <p class="institution">Shankar Narayan College of Arts &amp; Commerce, Mumbai</p>
+                                    <div class="edu-meta">
+                                        <span class="card-year">2023 – 2026</span>
+                                        <span class="cgpa-pill">CGPA: 7.95 / 10</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Experience: ProdWave -->
-                    <div class="info-card glass-card full-span">
-                        <div class="info-card-header">
-                            <div class="info-icon work-icon"><i class="fas fa-briefcase"></i></div>
-                            <span class="badge-status experience pixel-font">FREELANCE</span>
+                    <!-- Right Column: Chronological Work Experience Timeline -->
+                    <div class="about-right-col">
+                        <h3 class="about-group-label">Experience</h3>
+                        <div class="experience-timeline">
+                            <!-- Experience 1: Nexvia Technologies -->
+                            <div class="timeline-item is-latest">
+                                <div class="info-card experience-card">
+                                    <div class="info-card-header">
+                                        <span class="card-kicker">Internship</span>
+                                        <span class="exp-duration">Oct 2026 – Nov 2026</span>
+                                    </div>
+                                    <div class="exp-title-row">
+                                        <h4 class="card-title">Full Stack Developer Intern</h4>
+                                        <span class="exp-company">Nexvia Technologies</span>
+                                    </div>
+                                    <ul class="exp-highlights">
+                                        <li>
+                                            <span class="bullet-arrow" aria-hidden="true">→</span>
+                                            <span>Built a Notion-style real-time collaborative workspace with Next.js, TipTap, Yjs, WebSockets, Prisma ORM, PostgreSQL (Neon), RBAC, and SSE; containerized with Docker on Render.</span>
+                                        </li>
+                                        <li>
+                                            <span class="bullet-arrow" aria-hidden="true">→</span>
+                                            <span>Developed a Dockerized multi-vendor e-commerce marketplace using React, TypeScript, Node.js, Express.js, PostgreSQL, Prisma ORM, and Tailwind CSS.</span>
+                                        </li>
+                                        <li>
+                                            <span class="bullet-arrow" aria-hidden="true">→</span>
+                                            <span>Collaborated across development iterations to review technical changes and evaluate alternative architectures.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Experience 2: ProdWave -->
+                            <div class="timeline-item">
+                                <div class="info-card experience-card">
+                                    <div class="info-card-header">
+                                        <span class="card-kicker">Product &amp; Dev</span>
+                                        <span class="exp-duration">Mar 2026 – Jul 2026</span>
+                                    </div>
+                                    <div class="exp-title-row">
+                                        <h4 class="card-title">Web Developer &amp; App Developer</h4>
+                                        <span class="exp-company">ProdWave</span>
+                                    </div>
+                                    <ul class="exp-highlights">
+                                        <li>
+                                            <span class="bullet-arrow" aria-hidden="true">→</span>
+                                            <span>Designed and developed a cross-platform management app using Flutter (Dart) and Firebase backend services.</span>
+                                        </li>
+                                        <li>
+                                            <span class="bullet-arrow" aria-hidden="true">→</span>
+                                            <span>Integrated Firebase services to support structured data handling and management workflows.</span>
+                                        </li>
+                                        <li>
+                                            <span class="bullet-arrow" aria-hidden="true">→</span>
+                                            <span>Contributed to web and mobile frontend delivery, requirements coordination, and team releases.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
-                        <div class="exp-title-row">
-                            <h3>Freelance Full Stack Developer</h3>
-                            <span class="exp-company">ProdWave</span>
-                            <span class="card-year exp-duration">March 2026 – June 2026</span>
-                        </div>
-                        <ul class="exp-highlights">
-                            <li><i class="fas fa-check"></i> Developed responsive web pages and Flutter mobile application screens, implementing authentication and interactive dashboards.</li>
-                            <li><i class="fas fa-check"></i> Identified and resolved performance bugs; collaborated with team using Git for version control and feature deployment.</li>
-                            <li><i class="fas fa-check"></i> Contributed to UI/UX improvements and conducted pre-deployment testing across web and mobile platforms.</li>
-                        </ul>
                     </div>
                 </div>
 
-                <!-- Stats Counter -->
-                <div class="stats-grid about-stats">
-                    <div class="stat-item animate-on-scroll">
-                        <span class="stat-number" data-count="5">0</span><span class="stat-plus">+</span>
-                        <span class="stat-label">Projects Built</span>
+                <!-- Stats Strip -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value-wrap">
+                            <span class="stat-number" data-count="6">0</span><span class="stat-plus">+</span>
+                        </div>
+                        <span class="stat-label">Projects built</span>
                     </div>
-                    <div class="stat-item animate-on-scroll">
-                        <span class="stat-number" data-count="6">0</span><span class="stat-plus">+</span>
+                    <div class="stat-item">
+                        <div class="stat-value-wrap">
+                            <span class="stat-number" data-count="6">0</span><span class="stat-plus">+</span>
+                        </div>
                         <span class="stat-label">Certifications</span>
                     </div>
-                    <div class="stat-item animate-on-scroll">
-                        <span class="stat-number" data-count="10">0</span><span class="stat-plus">+</span>
+                    <div class="stat-item">
+                        <div class="stat-value-wrap">
+                            <span class="stat-number" data-count="15">0</span><span class="stat-plus">+</span>
+                        </div>
                         <span class="stat-label">Technologies</span>
                     </div>
-                    <div class="stat-item animate-on-scroll">
-                        <span class="stat-number" data-count="3">0</span><span class="stat-plus">+</span>
-                        <span class="stat-label">Years Learning</span>
+                    <div class="stat-item">
+                        <div class="stat-value-wrap">
+                            <span class="stat-number" data-count="3">0</span><span class="stat-plus">+</span>
+                        </div>
+                        <span class="stat-label">Years learning</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===== SKILLS SECTION ===== -->
-    <section id="skills" class="zone-section" data-zone="skills">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag pixel-font">// CHARACTER STATS</span>
-                <h2 class="section-title">My Skills</h2>
-            </div>
-            <div class="skills-grid">
-                <!-- Development Skills -->
-                <div class="skill-category glass-card animate-on-scroll">
-                    <div class="category-header">
-                        <span class="cat-icon"><i class="fas fa-code"></i></span>
-                        <h3>Core Development</h3>
+        <!-- ===== SKILLS SECTION ===== -->
+        <section id="skills" class="zone-section skills-section" data-zone="skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">02 / Expertise</span>
+                    <h2 class="section-title">What I do</h2>
+                    <p class="section-lead">Full stack developer who explores every tech stack across web, mobile, backend microservices, and data systems.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Core Development -->
+                    <div class="skill-category">
+                        <div class="category-header">
+                            <span class="cat-number">01</span>
+                            <div>
+                                <h3 class="cat-title">Core development</h3>
+                                <p class="cat-subtitle">Frontend engineering, UI systems, and cross-platform mobile apps</p>
+                            </div>
+                        </div>
+                        <div class="skill-editorial-list">
+                            <div class="skill-editorial-item">
+                                <div class="skill-item-info">
+                                    <span class="skill-icon accent-amber"><i class="fab fa-js" aria-hidden="true"></i></span>
+                                    <span class="skill-name">JavaScript / TypeScript</span>
+                                </div>
+                                <span class="skill-proficiency-tag">Core</span>
+                            </div>
+                            <div class="skill-editorial-item">
+                                <div class="skill-item-info">
+                                    <span class="skill-icon accent-blue"><i class="fab fa-react" aria-hidden="true"></i></span>
+                                    <span class="skill-name">React / Next.js / TipTap</span>
+                                </div>
+                                <span class="skill-proficiency-tag">Frontend</span>
+                            </div>
+                            <div class="skill-editorial-item">
+                                <div class="skill-item-info">
+                                    <span class="skill-icon accent-teal"><i class="fab fa-node-js" aria-hidden="true"></i></span>
+                                    <span class="skill-name">Node.js / Express.js</span>
+                                </div>
+                                <span class="skill-proficiency-tag">Backend</span>
+                            </div>
+                            <div class="skill-editorial-item">
+                                <div class="skill-item-info">
+                                    <span class="skill-icon accent-orange"><i class="fab fa-python" aria-hidden="true"></i></span>
+                                    <span class="skill-name">Python / FastAPI / Flask</span>
+                                </div>
+                                <span class="skill-proficiency-tag">APIs</span>
+                            </div>
+                            <div class="skill-editorial-item">
+                                <div class="skill-item-info">
+                                    <span class="skill-icon accent-blue"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span>
+                                    <span class="skill-name">Flutter &amp; Dart / HTML5 / CSS3</span>
+                                </div>
+                                <span class="skill-proficiency-tag">UI &amp; Mobile</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="skill-bars">
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-label">
-                                <span><i class="fab fa-html5"></i> HTML5 / CSS3 / TailwindCSS</span>
-                                <span class="skill-pct pixel-font">90%</span>
-                            </div>
-                            <div class="skill-bar-track">
-                                <div class="skill-bar-fill" data-width="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-label">
-                                <span><i class="fab fa-js"></i> JavaScript / TypeScript</span>
-                                <span class="skill-pct pixel-font">80%</span>
-                            </div>
-                            <div class="skill-bar-track">
-                                <div class="skill-bar-fill" data-width="80"></div>
+
+                    <!-- Backend, Data & Cloud -->
+                    <div class="skill-category">
+                        <div class="category-header">
+                            <span class="cat-number">02</span>
+                            <div>
+                                <h3 class="cat-title">Real-time, databases &amp; DevOps</h3>
+                                <p class="cat-subtitle">CRDT sync, ORMs, cloud databases, data analytics, and containerized deployments</p>
                             </div>
                         </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-label">
-                                <span><i class="fab fa-react"></i> Next.js 14 / React.js</span>
-                                <span class="skill-pct pixel-font">78%</span>
+                        <div class="skill-chips-grid">
+                            <div class="skill-chip">
+                                <i class="fas fa-plug" aria-hidden="true"></i>
+                                <span>WebSockets / SSE / Yjs</span>
                             </div>
-                            <div class="skill-bar-track">
-                                <div class="skill-bar-fill" data-width="78"></div>
+                            <div class="skill-chip">
+                                <i class="fas fa-database" aria-hidden="true"></i>
+                                <span>PostgreSQL (Neon)</span>
                             </div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-label">
-                                <span><i class="fab fa-python"></i> Python & FastAPI</span>
-                                <span class="skill-pct pixel-font">75%</span>
+                            <div class="skill-chip">
+                                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                                <span>Prisma ORM</span>
                             </div>
-                            <div class="skill-bar-track">
-                                <div class="skill-bar-fill" data-width="75"></div>
+                            <div class="skill-chip">
+                                <i class="fas fa-server" aria-hidden="true"></i>
+                                <span>MongoDB / SQLite</span>
                             </div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-label">
-                                <span><i class="fas fa-mobile-alt"></i> Flutter & Dart</span>
-                                <span class="skill-pct pixel-font">70%</span>
+                            <div class="skill-chip">
+                                <i class="fas fa-fire" aria-hidden="true"></i>
+                                <span>Firebase / Supabase</span>
                             </div>
-                            <div class="skill-bar-track">
-                                <div class="skill-bar-fill" data-width="70"></div>
+                            <div class="skill-chip">
+                                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                                <span>NextAuth.js / RBAC</span>
+                            </div>
+                            <div class="skill-chip">
+                                <i class="fab fa-docker" aria-hidden="true"></i>
+                                <span>Docker &amp; Render</span>
+                            </div>
+                            <div class="skill-chip">
+                                <i class="fas fa-cloud" aria-hidden="true"></i>
+                                <span>Vercel &amp; REST APIs</span>
+                            </div>
+                            <div class="skill-chip">
+                                <i class="fas fa-table" aria-hidden="true"></i>
+                                <span>Pandas &amp; AI Scoring</span>
+                            </div>
+                            <div class="skill-chip">
+                                <i class="fas fa-chart-column" aria-hidden="true"></i>
+                                <span>Power BI &amp; MS Excel</span>
+                            </div>
+                            <div class="skill-chip">
+                                <i class="fas fa-tag" aria-hidden="true"></i>
+                                <span>Data Labeling</span>
+                            </div>
+                            <div class="skill-chip">
+                                <i class="fab fa-git-alt" aria-hidden="true"></i>
+                                <span>Git &amp; GitHub</span>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Tools & Equipment -->
-                <div class="skill-category glass-card animate-on-scroll">
-                    <div class="category-header">
-                        <span class="cat-icon"><i class="fas fa-database"></i></span>
-                        <h3>Backend, Data & Cloud</h3>
-                    </div>
-                    <div class="skill-items">
-                        <span class="skill-tag"><i class="fas fa-bolt"></i> FastAPI</span>
-                        <span class="skill-tag"><i class="fas fa-fire"></i> Firebase Firestore</span>
-                        <span class="skill-tag"><i class="fas fa-server"></i> Redis Cache</span>
-                        <span class="skill-tag"><i class="fas fa-layer-group"></i> Prisma ORM</span>
-                        <span class="skill-tag"><i class="fas fa-database"></i> SQLite / Supabase</span>
-                        <span class="skill-tag"><i class="fas fa-chart-bar"></i> Power BI</span>
-                        <span class="skill-tag"><i class="fas fa-file-excel"></i> MS Excel (Advanced)</span>
-                        <span class="skill-tag"><i class="fas fa-table"></i> Pandas</span>
-                        <span class="skill-tag"><i class="fas fa-tags"></i> Data Labeling / AI</span>
-                        <span class="skill-tag"><i class="fab fa-git-alt"></i> Git & GitHub</span>
-                        <span class="skill-tag"><i class="fas fa-cloud"></i> Vercel</span>
-                        <span class="skill-tag"><i class="fas fa-network-wired"></i> REST APIs</span>
-                    </div>
+        <!-- ===== PROJECTS SECTION ===== -->
+        <section id="projects" class="zone-section projects-section" data-zone="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">03 / Selected works</span>
+                    <h2 class="section-title">Featured projects</h2>
+                    <p class="section-lead">Production applications, AI-enabled platforms, and data engineering tools built with modern web, mobile, and backend stacks.</p>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ===== PROJECTS SECTION ===== -->
-    <section id="projects" class="zone-section" data-zone="projects">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag pixel-font">// QUEST LOG</span>
-                <h2 class="section-title">Featured Projects</h2>
-            </div>
-            <div class="projects-grid">
+                <!-- Category Filter Controls -->
+                <div class="project-filters" role="group" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (6)</button>
+                    <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; AI</button>
+                    <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+                    <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data &amp; Cloud</button>
+                </div>
 
-                <!-- Project 1: SocietyEase -->
-                <div class="project-card glass-card animate-on-scroll" data-tilt>
-                    <div class="card-top-bar">
-                        <span class="quest-badge pixel-font">QUEST 01</span>
-                        <span class="project-type mobile-type">Mobile App</span>
-                    </div>
-                    <div class="project-card-top">
-                        <div class="project-header">
-                            <h3>SocietyEase</h3>
+                <div class="projects-grid">
+
+                    <!-- Project 01: Real-Time Collaborative Workspace -->
+                    <article class="project-card" data-category="web" data-accent="blue">
+                        <div class="project-card-header">
+                            <div class="project-card-identity">
+                                <span class="project-icon-box accent-blue"><i class="fas fa-users-gear" aria-hidden="true"></i></span>
+                                <span class="project-number">01</span>
+                            </div>
+                            <span class="project-category">Real-time web app</span>
                         </div>
+                        <h3 class="project-title">Real-Time Collaborative Workspace</h3>
+                        <p class="project-desc">
+                            Notion-style collaborative workspace featuring Yjs CRDT multi-user editing, live cursors, collaborator presence over WebSockets, RBAC (Owner, Editor, Commenter, Viewer), nested pages, version history, and SSE updates deployed with Docker on Render.
+                        </p>
+                        <div class="project-card-footer">
+                            <div class="tech-stack">
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Next.js 16</span>
+                                <span class="tech-badge"><span class="tech-dot dot-teal" aria-hidden="true"></span>React 19</span>
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>TypeScript</span>
+                                <span class="tech-badge"><span class="tech-dot dot-amber" aria-hidden="true"></span>TipTap &amp; Yjs</span>
+                                <span class="tech-badge"><span class="tech-dot dot-orange" aria-hidden="true"></span>Node.js</span>
+                                <span class="tech-badge"><span class="tech-dot dot-teal" aria-hidden="true"></span>PostgreSQL &amp; Prisma</span>
+                                <span class="tech-badge"><span class="tech-dot dot-red" aria-hidden="true"></span>Docker &amp; Render</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Itachi210-cmd/realtime-collaborative-workspace" target="_blank"
+                                    rel="noopener noreferrer" class="project-link-btn" aria-label="View Real-Time Collaborative Workspace on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 02: DataSense -->
+                    <article class="project-card" data-category="data" data-accent="teal">
+                        <div class="project-card-header">
+                            <div class="project-card-identity">
+                                <span class="project-icon-box accent-teal"><i class="fas fa-table-columns" aria-hidden="true"></i></span>
+                                <span class="project-number">02</span>
+                            </div>
+                            <span class="project-category">Data platform</span>
+                        </div>
+                        <h3 class="project-title">DataSense</h3>
+                        <p class="project-desc">
+                            Browser-based data analysis platform for uploading CSV/Excel datasets with automatic delimiter detection, interactive grid type inference, column distribution inspection, cleaning, filtering, statistical exploration, and pivot tables.
+                        </p>
+                        <div class="project-card-footer">
+                            <div class="tech-stack">
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Next.js 14</span>
+                                <span class="tech-badge"><span class="tech-dot dot-teal" aria-hidden="true"></span>TypeScript</span>
+                                <span class="tech-badge"><span class="tech-dot dot-orange" aria-hidden="true"></span>FastAPI</span>
+                                <span class="tech-badge"><span class="tech-dot dot-amber" aria-hidden="true"></span>Pandas</span>
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Prisma ORM</span>
+                                <span class="tech-badge"><span class="tech-dot dot-teal" aria-hidden="true"></span>SQLite</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Itachi210-cmd/DataSense" target="_blank"
+                                    rel="noopener noreferrer" class="project-link-btn" aria-label="View DataSense on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 03: HomeConnect AI -->
+                    <article class="project-card" data-category="web" data-accent="amber">
+                        <div class="project-card-header">
+                            <div class="project-card-identity">
+                                <span class="project-icon-box accent-amber"><i class="fas fa-globe" aria-hidden="true"></i></span>
+                                <span class="project-number">03</span>
+                            </div>
+                            <span class="project-category">AI real estate CRM</span>
+                        </div>
+                        <h3 class="project-title">HomeConnect AI</h3>
+                        <p class="project-desc">
+                            Full-stack real estate CRM with multi-role authentication (Buyer, Agent, Admin), lead tracking, appointment scheduling, map-based property search, AI Match Score Engine, and AI-powered listing description generator deployed on Vercel.
+                        </p>
+                        <div class="project-card-footer">
+                            <div class="tech-stack">
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Next.js 14</span>
+                                <span class="tech-badge"><span class="tech-dot dot-teal" aria-hidden="true"></span>NextAuth.js</span>
+                                <span class="tech-badge"><span class="tech-dot dot-amber" aria-hidden="true"></span>Prisma ORM</span>
+                                <span class="tech-badge"><span class="tech-dot dot-orange" aria-hidden="true"></span>SQLite</span>
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Vercel</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Itachi210-cmd/HomeConnect-AI" target="_blank"
+                                    rel="noopener noreferrer" class="project-link-btn" aria-label="View HomeConnect AI on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 04: CosmoQuery -->
+                    <article class="project-card" data-category="data" data-accent="orange">
+                        <div class="project-card-header">
+                            <div class="project-card-identity">
+                                <span class="project-icon-box accent-orange"><i class="fas fa-satellite" aria-hidden="true"></i></span>
+                                <span class="project-number">04</span>
+                            </div>
+                            <span class="project-category">Data dashboard</span>
+                        </div>
+                        <h3 class="project-title">CosmoQuery</h3>
+                        <p class="project-desc">
+                            Full-stack space science research dashboard handling 30,000+ NASA exoplanet records with server-side chunking, real-time filtering, interactive charts, a Habitability Calculator, and a planetary comparison tool deployed on Vercel.
+                        </p>
+                        <div class="project-card-footer">
+                            <div class="tech-stack">
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Python</span>
+                                <span class="tech-badge"><span class="tech-dot dot-orange" aria-hidden="true"></span>Flask</span>
+                                <span class="tech-badge"><span class="tech-dot dot-amber" aria-hidden="true"></span>Vanilla JS</span>
+                                <span class="tech-badge"><span class="tech-dot dot-red" aria-hidden="true"></span>NASA API</span>
+                                <span class="tech-badge"><span class="tech-dot dot-teal" aria-hidden="true"></span>Vercel</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Itachi210-cmd/cosmoquery" target="_blank"
+                                    rel="noopener noreferrer" class="project-link-btn" aria-label="View CosmoQuery on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 05: SocietyEase -->
+                    <article class="project-card" data-category="mobile" data-accent="blue">
+                        <div class="project-card-header">
+                            <div class="project-card-identity">
+                                <span class="project-icon-box accent-blue"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span>
+                                <span class="project-number">05</span>
+                            </div>
+                            <span class="project-category">Mobile app</span>
+                        </div>
+                        <h3 class="project-title">SocietyEase</h3>
                         <p class="project-desc">
                             A cross-platform housing society management app designed with Firebase to simplify communication, digital notices, and maintenance operations.
                         </p>
-                        <div class="project-features">
-                            <h4>Key Features</h4>
-                            <ul>
-                                <li><i class="fas fa-check"></i> Cross-platform (Android / iOS) via Flutter</li>
-                                <li><i class="fas fa-check"></i> Real-time complaint tracking via Cloud Firestore</li>
-                                <li><i class="fas fa-check"></i> Digital notice board & maintenance bill updates</li>
-                                <li><i class="fas fa-check"></i> Modern Bento Grid UI with Glassmorphism</li>
-                            </ul>
+                        <div class="project-card-footer">
+                            <div class="tech-stack">
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Flutter</span>
+                                <span class="tech-badge"><span class="tech-dot dot-teal" aria-hidden="true"></span>Dart</span>
+                                <span class="tech-badge"><span class="tech-dot dot-amber" aria-hidden="true"></span>Firebase</span>
+                                <span class="tech-badge"><span class="tech-dot dot-orange" aria-hidden="true"></span>Firestore</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Itachi210-cmd/SocietyEase" target="_blank"
+                                    rel="noopener noreferrer" class="project-link-btn" aria-label="View SocietyEase on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-card-bottom">
-                        <div class="tech-stack">
-                            <span class="tech-badge flutter">Flutter</span>
-                            <span class="tech-badge dart">Dart</span>
-                            <span class="tech-badge firebase">Firebase</span>
-                            <span class="tech-badge firestore">Firestore</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Itachi210-cmd/SocietyEase" target="_blank"
-                                rel="noopener noreferrer" class="project-link-btn">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Project 2: HomeConnect AI -->
-                <div class="project-card glass-card animate-on-scroll" data-tilt>
-                    <div class="card-top-bar">
-                        <span class="quest-badge pixel-font">QUEST 02</span>
-                        <span class="project-type web-type">Web App</span>
-                    </div>
-                    <div class="project-card-top">
-                        <div class="project-header">
-                            <h3>HomeConnect AI</h3>
+                    <!-- Project 06: Predictive Cloud Costing Engine -->
+                    <article class="project-card" data-category="data" data-accent="orange">
+                        <div class="project-card-header">
+                            <div class="project-card-identity">
+                                <span class="project-icon-box accent-orange"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+                                <span class="project-number">06</span>
+                            </div>
+                            <span class="project-category">Cloud engine</span>
                         </div>
-                        <p class="project-desc">
-                            A full-stack real estate CRM platform with AI-driven property matching, multi-role auth, and lead tracking deployed live on Vercel.
-                        </p>
-                        <div class="project-features">
-                            <h4>Key Features</h4>
-                            <ul>
-                                <li><i class="fas fa-check"></i> Multi-role auth (Buyer / Agent / Admin) via NextAuth.js</li>
-                                <li><i class="fas fa-check"></i> AI Match Score Engine for property suitability</li>
-                                <li><i class="fas fa-check"></i> AI-powered description generator for agents</li>
-                                <li><i class="fas fa-check"></i> Glassmorphism UI & map-based search</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="project-card-bottom">
-                        <div class="tech-stack">
-                            <span class="tech-badge nextjs">Next.js 14</span>
-                            <span class="tech-badge auth">NextAuth.js</span>
-                            <span class="tech-badge prisma">Prisma</span>
-                            <span class="tech-badge sqlite">SQLite</span>
-                            <span class="tech-badge vercel">Vercel</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Itachi210-cmd/HomeConnect-AI" target="_blank"
-                                rel="noopener noreferrer" class="project-link-btn">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3: CosmoQuery -->
-                <div class="project-card glass-card animate-on-scroll" data-tilt>
-                    <div class="card-top-bar">
-                        <span class="quest-badge pixel-font">QUEST 03</span>
-                        <span class="project-type space-type">Data Dashboard</span>
-                    </div>
-                    <div class="project-card-top">
-                        <div class="project-header">
-                            <h3>CosmoQuery 🌌</h3>
-                        </div>
-                        <p class="project-desc">
-                            A space science research dashboard for exploring Exoplanets and Black Holes using 30,000+ rows of NASA data with deep space visualization.
-                        </p>
-                        <div class="project-features">
-                            <h4>Key Features</h4>
-                            <ul>
-                                <li><i class="fas fa-check"></i> 30,000+ NASA exoplanet records with server chunking</li>
-                                <li><i class="fas fa-check"></i> Habitability calculator & planet comparison tool</li>
-                                <li><i class="fas fa-check"></i> Rigorous data validation & quality checks on NASA data</li>
-                                <li><i class="fas fa-check"></i> Cinematic glassmorphism + particle effects UI</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="project-card-bottom">
-                        <div class="tech-stack">
-                            <span class="tech-badge flask">Flask</span>
-                            <span class="tech-badge python">Python</span>
-                            <span class="tech-badge pandas">Pandas</span>
-                            <span class="tech-badge vanillajs">Vanilla JS</span>
-                            <span class="tech-badge nasa">NASA API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Itachi210-cmd/cosmoquery" target="_blank"
-                                rel="noopener noreferrer" class="project-link-btn">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4: Predictive Cloud Costing Engine -->
-                <div class="project-card glass-card animate-on-scroll" data-tilt>
-                    <div class="card-top-bar">
-                        <span class="quest-badge pixel-font">QUEST 04</span>
-                        <span class="project-type cloud-type">Cloud Engine</span>
-                    </div>
-                    <div class="project-card-top">
-                        <div class="project-header">
-                            <h3>Cloud Costing Engine ⚡</h3>
-                        </div>
+                        <h3 class="project-title">Predictive Cloud Costing Engine</h3>
                         <p class="project-desc">
                             A high-performance smart caching engine with dynamic TTL allocation, automatic eviction policies, real-time database cost reduction analytics, and a Next.js telemetry dashboard.
                         </p>
-                        <div class="project-features">
-                            <h4>Key Features</h4>
-                            <ul>
-                                <li><i class="fas fa-check"></i> Rule-based smart dynamic TTL scoring based on traffic</li>
-                                <li><i class="fas fa-check"></i> Dual cache: Redis primary + in-memory fallback</li>
-                                <li><i class="fas fa-check"></i> LFU/LRU automated capacity & TTL eviction</li>
-                                <li><i class="fas fa-check"></i> Live cloud cost savings model & 5s telemetry polling</li>
-                            </ul>
+                        <div class="project-card-footer">
+                            <div class="tech-stack">
+                                <span class="tech-badge"><span class="tech-dot dot-orange" aria-hidden="true"></span>FastAPI</span>
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Python</span>
+                                <span class="tech-badge"><span class="tech-dot dot-red" aria-hidden="true"></span>Redis</span>
+                                <span class="tech-badge"><span class="tech-dot dot-blue" aria-hidden="true"></span>Next.js 14</span>
+                                <span class="tech-badge"><span class="tech-dot dot-teal" aria-hidden="true"></span>TailwindCSS</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Itachi210-cmd/Predictive-Cloud-Costing-Engine" target="_blank"
+                                    rel="noopener noreferrer" class="project-link-btn" aria-label="View Predictive Cloud Costing Engine on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-card-bottom">
-                        <div class="tech-stack">
-                            <span class="tech-badge fastapi">FastAPI</span>
-                            <span class="tech-badge python">Python</span>
-                            <span class="tech-badge redis">Redis</span>
-                            <span class="tech-badge nextjs">Next.js 14</span>
-                            <span class="tech-badge tailwind">TailwindCSS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Itachi210-cmd/Predictive-Cloud-Costing-Engine" target="_blank"
-                                rel="noopener noreferrer" class="project-link-btn">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CERTIFICATIONS SECTION ===== -->
+        <section id="certifications" class="zone-section cert-section" data-zone="certifications">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">04 / Credentials</span>
+                    <h2 class="section-title">Certifications &amp; learning</h2>
+                    <p class="section-lead">Accredited coursework and industry-recognized certifications across software, data intelligence, and systems.</p>
                 </div>
 
-                <!-- Project 5: DataSense -->
-                <div class="project-card glass-card animate-on-scroll" data-tilt>
-                    <div class="card-top-bar">
-                        <span class="quest-badge pixel-font">QUEST 05</span>
-                        <span class="project-type data-type">Data Platform</span>
-                    </div>
-                    <div class="project-card-top">
-                        <div class="project-header">
-                            <h3>DataSense</h3>
+                <div class="cert-grid">
+                    <!-- Cert 1: Power BI & Excel -->
+                    <div class="cert-card">
+                        <div class="cert-card-top">
+                            <span class="cert-index">01</span>
+                            <span class="cert-status-badge">Certified</span>
                         </div>
-                        <p class="project-desc">
-                            A browser-based data analysis and transformation platform that lets users upload CSV/Excel datasets for cleaning, filtering, statistical profiling, pivot table generation, and visualization.
+                        <h3 class="cert-title">Business Intelligence (Excel &amp; Power BI)</h3>
+                        <p class="cert-issuer">ExcelR</p>
+                        <p class="cert-desc">Advanced data modeling, DAX formulas, interactive dashboards, pivot tables, and business intelligence reporting.</p>
+                    </div>
+
+                    <!-- Cert 2: Python -->
+                    <div class="cert-card">
+                        <div class="cert-card-top">
+                            <span class="cert-index">02</span>
+                            <span class="cert-status-badge">Certified</span>
+                        </div>
+                        <h3 class="cert-title">Foundations of Programming with Python</h3>
+                        <p class="cert-issuer">ExcelR</p>
+                        <p class="cert-desc">Python fundamentals, data structures, OOP principles, file handling, and algorithmic problem-solving.</p>
+                    </div>
+
+                    <!-- Cert 3: DSA -->
+                    <div class="cert-card">
+                        <div class="cert-card-top">
+                            <span class="cert-index">03</span>
+                            <span class="cert-status-badge">Certified</span>
+                        </div>
+                        <h3 class="cert-title">Data Structures &amp; Algorithms</h3>
+                        <p class="cert-issuer">ExcelR</p>
+                        <p class="cert-desc">Core data structures (arrays, linked lists, stacks, queues, trees) and algorithmic optimization techniques.</p>
+                    </div>
+
+                    <!-- Cert 4: Data Labeling -->
+                    <div class="cert-card">
+                        <div class="cert-card-top">
+                            <span class="cert-index">04</span>
+                            <span class="cert-status-badge">Certified</span>
+                        </div>
+                        <h3 class="cert-title">Data Labeling Virtual Experience</h3>
+                        <p class="cert-issuer">Forage</p>
+                        <p class="cert-desc">Text and image annotation, dataset preparation, and quality validation workflows for AI/ML model training.</p>
+                    </div>
+
+                    <!-- Cert 5: Ethical Hacking -->
+                    <div class="cert-card">
+                        <div class="cert-card-top">
+                            <span class="cert-index">05</span>
+                            <span class="cert-status-badge">Certified</span>
+                        </div>
+                        <h3 class="cert-title">Ethical Hacking &amp; Cybersecurity</h3>
+                        <p class="cert-issuer">Udemy</p>
+                        <p class="cert-desc">Network security fundamentals, vulnerability scanning, system hardening, and web application security protocols.</p>
+                    </div>
+
+                    <!-- Cert 6: DevOps Decode -->
+                    <div class="cert-card">
+                        <div class="cert-card-top">
+                            <span class="cert-index">06</span>
+                            <span class="cert-status-badge">Certified</span>
+                        </div>
+                        <h3 class="cert-title">DevOps Decode</h3>
+                        <p class="cert-issuer">ExcelR</p>
+                        <p class="cert-desc">CI/CD pipelines, version control workflows, automation scripting, and cloud deployment fundamentals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section id="contact" class="zone-section contact-section" data-zone="contact">
+            <div class="container">
+                <div class="section-header text-left">
+                    <span class="section-tag">05 / Collaboration</span>
+                    <h2 class="section-title">Reach out to me</h2>
+                    <p class="section-lead">Open for full-time roles, software engineering internships, and freelance development projects.</p>
+                </div>
+
+                <div class="contact-editorial-layout">
+                    <!-- Left: Headline & Statement -->
+                    <div class="contact-statement-col">
+                        <h3 class="collaboration-headline">
+                            Have an impactful project or software role? Let's build something extraordinary together.
+                        </h3>
+                        <p class="contact-bio-note">
+                            Whether you need a full-stack platform, an automated AI workflow, a cross-platform mobile application, or a high-performance database service, we are ready to connect and discuss opportunities.
                         </p>
-                        <div class="project-features">
-                            <h4>Key Features</h4>
-                            <ul>
-                                <li><i class="fas fa-check"></i> Multi-format drag & drop CSV/Excel upload with type inference</li>
-                                <li><i class="fas fa-check"></i> In-memory Pandas processing engine with FastAPI</li>
-                                <li><i class="fas fa-check"></i> Spreadsheet-style interactive grid & column distribution inspector</li>
-                                <li><i class="fas fa-check"></i> Metric cards (duplicates, missing cells, memory) & pivot tables</li>
-                            </ul>
+                        <div class="availability-card">
+                            <div class="availability-header">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <span class="avail-text">Current status: Actively interviewing</span>
+                            </div>
+                            <p class="avail-sub">Available for immediate full-time software engineering roles and freelance development contracts.</p>
                         </div>
                     </div>
-                    <div class="project-card-bottom">
-                        <div class="tech-stack">
-                            <span class="tech-badge nextjs">Next.js 14</span>
-                            <span class="tech-badge typescript">TypeScript</span>
-                            <span class="tech-badge fastapi">FastAPI</span>
-                            <span class="tech-badge pandas">Pandas</span>
-                            <span class="tech-badge prisma">Prisma ORM</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Itachi210-cmd/DataSense" target="_blank"
-                                rel="noopener noreferrer" class="project-link-btn">
-                                <i class="fab fa-github"></i> View Code
+
+                    <!-- Right: Contact Direct Links -->
+                    <div class="contact-links-col">
+                        <div class="contact-links-grid">
+                            <a href="mailto:katesujal36@gmail.com" class="contact-item">
+                                <div class="contact-icon-box mail"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                                <div class="contact-item-text">
+                                    <span class="label">Email</span>
+                                    <span class="contact-value">katesujal36@gmail.com</span>
+                                </div>
+                                <span class="contact-arrow" aria-hidden="true">↗</span>
+                            </a>
+
+                            <a href="tel:+918425949785" class="contact-item">
+                                <div class="contact-icon-box phone"><i class="fas fa-phone" aria-hidden="true"></i></div>
+                                <div class="contact-item-text">
+                                    <span class="label">Phone</span>
+                                    <span class="contact-value">+91 8425949785</span>
+                                </div>
+                                <span class="contact-arrow" aria-hidden="true">↗</span>
+                            </a>
+
+                            <div class="contact-item static-item">
+                                <div class="contact-icon-box location"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                                <div class="contact-item-text">
+                                    <span class="label">Location</span>
+                                    <span class="contact-value">Mira Road, Maharashtra, India</span>
+                                </div>
+                            </div>
+
+                            <a href="https://www.linkedin.com/in/sujal-kate-63674b37a" target="_blank"
+                                rel="noopener noreferrer" class="contact-item">
+                                <div class="contact-icon-box linkedin"><i class="fab fa-linkedin-in" aria-hidden="true"></i></div>
+                                <div class="contact-item-text">
+                                    <span class="label">LinkedIn</span>
+                                    <span class="contact-value">linkedin.com/in/sujal-kate</span>
+                                </div>
+                                <span class="contact-arrow" aria-hidden="true">↗</span>
+                            </a>
+
+                            <a href="https://github.com/Itachi210-cmd" target="_blank"
+                                rel="noopener noreferrer" class="contact-item">
+                                <div class="contact-icon-box github"><i class="fab fa-github" aria-hidden="true"></i></div>
+                                <div class="contact-item-text">
+                                    <span class="label">GitHub</span>
+                                    <span class="contact-value">github.com/Itachi210-cmd</span>
+                                </div>
+                                <span class="contact-arrow" aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+    </main>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CERTIFICATIONS SECTION ===== -->
-    <section id="certifications" class="zone-section" data-zone="certifications">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag pixel-font">// ACHIEVEMENTS</span>
-                <h2 class="section-title">Certifications & Learning</h2>
-            </div>
-            <div class="cert-grid">
-                <!-- Cert 1: Power BI & Excel -->
-                <div class="cert-card glass-card animate-on-scroll">
-                    <div class="cert-card-header">
-                        <div class="cert-icon"><i class="fas fa-chart-line"></i></div>
-                        <span class="cert-badge pixel-font">UNLOCKED</span>
-                    </div>
-                    <h3>Business Intelligence (Excel & Power BI)</h3>
-                    <p class="issuer">ExcelR</p>
-                    <p class="cert-desc">Advanced data modeling, DAX formulas, interactive dashboards, pivot tables, and business intelligence reporting.</p>
-                </div>
-                <!-- Cert 2: Python -->
-                <div class="cert-card glass-card animate-on-scroll">
-                    <div class="cert-card-header">
-                        <div class="cert-icon"><i class="fab fa-python"></i></div>
-                        <span class="cert-badge pixel-font">UNLOCKED</span>
-                    </div>
-                    <h3>Foundations of Programming with Python</h3>
-                    <p class="issuer">ExcelR</p>
-                    <p class="cert-desc">Python fundamentals, data structures, OOP principles, file handling, and algorithmic problem-solving.</p>
-                </div>
-                <!-- Cert 3: DSA -->
-                <div class="cert-card glass-card animate-on-scroll">
-                    <div class="cert-card-header">
-                        <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
-                        <span class="cert-badge pixel-font">UNLOCKED</span>
-                    </div>
-                    <h3>Data Structures & Algorithms</h3>
-                    <p class="issuer">ExcelR</p>
-                    <p class="cert-desc">Core data structures (arrays, linked lists, stacks, queues, trees) and algorithmic optimization.</p>
-                </div>
-                <!-- Cert 4: Data Labeling -->
-                <div class="cert-card glass-card animate-on-scroll">
-                    <div class="cert-card-header">
-                        <div class="cert-icon"><i class="fas fa-tags"></i></div>
-                        <span class="cert-badge pixel-font">UNLOCKED</span>
-                    </div>
-                    <h3>Data Labeling Virtual Experience</h3>
-                    <p class="issuer">Forage</p>
-                    <p class="cert-desc">Text and image annotation, dataset preparation, and quality validation for AI/ML model training.</p>
-                </div>
-                <!-- Cert 5: Ethical Hacking -->
-                <div class="cert-card glass-card animate-on-scroll">
-                    <div class="cert-card-header">
-                        <div class="cert-icon"><i class="fas fa-user-secret"></i></div>
-                        <span class="cert-badge pixel-font">UNLOCKED</span>
-                    </div>
-                    <h3>Ethical Hacking & Cybersecurity</h3>
-                    <p class="issuer">Udemy</p>
-                    <p class="cert-desc">Network security fundamentals, vulnerability scanning, system hardening, and web application security.</p>
-                </div>
-                <!-- Cert 6: DevOps Decode -->
-                <div class="cert-card glass-card animate-on-scroll">
-                    <div class="cert-card-header">
-                        <div class="cert-icon"><i class="fas fa-infinity"></i></div>
-                        <span class="cert-badge pixel-font">UNLOCKED</span>
-                    </div>
-                    <h3>DevOps Decode</h3>
-                    <p class="issuer">ExcelR</p>
-                    <p class="cert-desc">CI/CD pipelines, version control workflows, automation scripting, and cloud deployment fundamentals.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CONTACT SECTION ===== -->
-    <section id="contact" class="zone-section" data-zone="contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag pixel-font">// CONTACT</span>
-                <h2 class="section-title">Get In Touch</h2>
-            </div>
-            <div class="contact-wrapper">
-                <div class="contact-info glass-card animate-on-scroll">
-                    <p class="contact-subtitle">
-                        I'm open for full-time roles, internships, and freelance projects in Full Stack Development, AI Automation, and Data Engineering. Let's connect!
-                    </p>
-                    <div class="contact-links">
-                        <a href="mailto:katesujal36@gmail.com" class="contact-item">
-                            <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
-                            <div class="contact-item-text">
-                                <span class="label">Email</span>
-                                <span>katesujal36@gmail.com</span>
-                            </div>
-                        </a>
-                        <a href="tel:+918425949785" class="contact-item">
-                            <div class="contact-icon-box"><i class="fas fa-phone-alt"></i></div>
-                            <div class="contact-item-text">
-                                <span class="label">Phone</span>
-                                <span>+91 8425949785</span>
-                            </div>
-                        </a>
-                        <div class="contact-item static-item">
-                            <div class="contact-icon-box"><i class="fas fa-map-marker-alt"></i></div>
-                            <div class="contact-item-text">
-                                <span class="label">Location</span>
-                                <span>Mira Road, Maharashtra, India</span>
-                            </div>
-                        </div>
-                        <a href="https://www.linkedin.com/in/sujal-kate-63674b37a" target="_blank"
-                            rel="noopener noreferrer" class="contact-item">
-                            <div class="contact-icon-box"><i class="fab fa-linkedin"></i></div>
-                            <div class="contact-item-text">
-                                <span class="label">LinkedIn</span>
-                                <span>linkedin.com/in/sujal-kate</span>
-                            </div>
-                        </a>
-                        <a href="https://github.com/Itachi210-cmd" target="_blank"
-                            rel="noopener noreferrer" class="contact-item">
-                            <div class="contact-icon-box"><i class="fab fa-github"></i></div>
-                            <div class="contact-item-text">
-                                <span class="label">GitHub</span>
-                                <span>github.com/Itachi210-cmd</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== FOOTER ===== -->
-    <footer>
+    <!-- ===== EDITORIAL FOOTER ===== -->
+    <footer class="site-footer">
         <div class="container footer-content">
-            <p class="footer-text">
-                Designed & Built with <span class="heart">❤️</span> by <strong>Sujal Kate</strong>
-            </p>
-            <div class="footer-socials">
-                <a href="https://github.com/Itachi210-cmd" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/sujal-kate-63674b37a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="mailto:katesujal36@gmail.com" aria-label="Email">
-                    <i class="fas fa-envelope"></i>
-                </a>
+            <div class="footer-top-row">
+                <div class="footer-branding">
+                    <span class="footer-logo">Sujal Kate</span>
+                    <span class="footer-tagline">AI Automation &amp; Full Stack Developer</span>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://github.com/Itachi210-cmd" target="_blank" rel="noopener noreferrer" class="social-pill github" aria-label="GitHub">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/sujal-kate-63674b37a" target="_blank" rel="noopener noreferrer" class="social-pill linkedin" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:katesujal36@gmail.com" class="social-pill mail" aria-label="Email">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                    </a>
+                </div>
             </div>
-            <p class="footer-copy">&copy; 2026 Sujal Kate. All rights reserved.</p>
+            <div class="footer-bottom-row">
+                <p class="footer-copy">&copy; 2026 Sujal Kate. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 
     <!-- Back to Top Button -->
     <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <!-- GSAP & Lenis CDN Scripts -->
@@ -662,7 +829,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 
-    <!-- Three.js as ES module -->
+    <!-- Three.js as ES module (Preserved as requested) -->
     <script type="importmap">
     {
         "imports": {

@@ -1,6 +1,6 @@
 /* ============================================================
-   script.js  –  Clean 3D Portfolio Controller
-   Three.js Bridge + Lenis Smooth Scroll + GSAP ScrollTrigger
+   script.js  –  DeveloperFolio Portfolio Controller
+   Dark Theme (#171C28) | GSAP 3.12.5 + ScrollTrigger + Lenis 1.1.13
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,137 +8,161 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ======================================
-       1. THREE.JS INITIALIZATION
+       1. THREE.JS INITIALIZATION & FALLBACK
+       (Preserved for architectural continuity without conflicting with light editorial UI)
     ====================================== */
     function initThreeScene() {
+        const canvas = document.getElementById('three-canvas');
+        if (!canvas) return;
+
+        // If canvas is hidden for the editorial theme, skip heavy rendering loop
+        const isCanvasVisible = window.getComputedStyle(canvas).display !== 'none';
+
+        if (!isCanvasVisible || prefersReducedMotion) {
+            return;
+        }
+
         const check = setInterval(() => {
             if (window.__THREE_API) {
                 clearInterval(check);
                 const { initScene, isWebGLAvailable } = window.__THREE_API;
-                const canvas = document.getElementById('three-canvas');
-
-                if (canvas && isWebGLAvailable() && !prefersReducedMotion) {
+                if (isWebGLAvailable()) {
                     initScene(canvas);
-                } else if (canvas) {
-                    canvas.style.display = 'none';
-                    document.body.style.background = 'radial-gradient(ellipse at center, #181335 0%, #0d0b1a 80%)';
                 }
             }
         }, 60);
 
-        // Cancel polling after 5 seconds if not available
-        setTimeout(() => clearInterval(check), 5000);
+        setTimeout(() => clearInterval(check), 3000);
     }
     initThreeScene();
 
     /* ======================================
-       2. LENIS SMOOTH SCROLL & GSAP SETUP
+       2. LENIS SMOOTH SCROLL & UNIFIED GSAP RAF
+       (One RAF loop via gsap.ticker to eliminate duplicate frame loops)
     ====================================== */
-    let lenis;
+    let lenis = null;
+
     if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
         lenis = new Lenis({
-            duration: 1.1,
+            duration: 1.0,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             orientation: 'vertical',
             smoothWheel: true,
         });
 
-        function raf(time) {
-            lenis.raf(time);
+        // Sync Lenis with GSAP ScrollTrigger
+        if (typeof ScrollTrigger !== 'undefined') {
+            lenis.on('scroll', ScrollTrigger.update);
+
+            if (typeof gsap !== 'undefined') {
+                gsap.ticker.add((time) => {
+                    lenis.raf(time * 1000);
+                });
+                gsap.ticker.lagSmoothing(0);
+            }
+        } else {
+            // Fallback RAF if GSAP is not present
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
             requestAnimationFrame(raf);
         }
-        requestAnimationFrame(raf);
-
-        // Sync with GSAP ScrollTrigger
-        lenis.on('scroll', () => {
-            if (typeof ScrollTrigger !== 'undefined') {
-                ScrollTrigger.update();
-            }
-        });
     }
 
     /* ======================================
        3. GSAP SCROLLTRIGGER ANIMATIONS
     ====================================== */
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
         gsap.registerPlugin(ScrollTrigger);
 
-        if (lenis) {
-            ScrollTrigger.scrollerProxy(document.body, {
-                scrollTop(value) {
-                    if (arguments.length) {
-                        lenis.scrollTo(value, { immediate: true });
-                    }
-                    return lenis.scroll;
-                },
-                getBoundingClientRect() {
-                    return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
-                },
-                pinType: document.body.style.transform ? 'transform' : 'fixed',
-            });
-            ScrollTrigger.defaults({ scroller: document.body });
-        }
+        /* --- Hero Entrance Timeline (Single restrained entrance) --- */
+        const heroTl = gsap.timeline({ delay: 0.08 });
+        heroTl
+            .from('.hero-eyebrow', {
+                opacity: 0,
+                y: 8,
+                duration: 0.35,
+                ease: 'power2.out',
+            })
+            .from('.hero-title', {
+                opacity: 0,
+                y: 12,
+                duration: 0.45,
+                ease: 'power2.out',
+            }, '-=0.2')
+            .from('.typing-wrapper, .tagline, .hero-btns, .hero-social', {
+                opacity: 0,
+                y: 10,
+                stagger: 0.05,
+                duration: 0.4,
+                ease: 'power2.out',
+            }, '-=0.25')
+            .from('.hero-portrait-card', {
+                opacity: 0,
+                y: 12,
+                duration: 0.5,
+                ease: 'power2.out',
+            }, '-=0.35');
 
-        /* --- 3D Camera scroll sync --- */
-        ScrollTrigger.create({
-            trigger: 'body',
-            start: 'top top',
-            end: 'bottom bottom',
-            onUpdate: (self) => {
-                if (window.__THREE_API && window.__THREE_API.setScrollProgress) {
-                    window.__THREE_API.setScrollProgress(self.progress);
-                }
-            }
+        /* --- Editorial Section Headers Reveal --- */
+        document.querySelectorAll('.section-header').forEach((header) => {
+            gsap.from(header.children, {
+                scrollTrigger: {
+                    trigger: header,
+                    start: 'top 88%',
+                    once: true,
+                },
+                opacity: 0,
+                y: 20,
+                stagger: 0.08,
+                duration: 0.6,
+                ease: 'power2.out',
+            });
         });
 
-        /* --- Hero Entrance Timeline --- */
-        const heroTl = gsap.timeline({ delay: 0.15 });
-        heroTl
-            .from('.greeting', { opacity: 0, y: 25, duration: 0.6, ease: 'power2.out' })
-            .from('.hero-text h1', { opacity: 0, y: 35, duration: 0.7, ease: 'power3.out' }, '-=0.35')
-            .from('.typing-wrapper', { opacity: 0, y: 20, duration: 0.5, ease: 'power2.out' }, '-=0.35')
-            .from('.tagline', { opacity: 0, y: 20, duration: 0.5, ease: 'power2.out' }, '-=0.3')
-            .from('.hero-btns', { opacity: 0, y: 20, duration: 0.5, ease: 'power2.out' }, '-=0.3')
-            .from('.hero-social a', { opacity: 0, scale: 0.5, stagger: 0.1, duration: 0.4, ease: 'back.out(2)' }, '-=0.3')
-            .from('.hero-avatar', { opacity: 0, scale: 0.85, duration: 0.9, ease: 'back.out(1.5)' }, '-=0.6')
-            .from('.floating-badge', { opacity: 0, scale: 0.5, stagger: 0.12, duration: 0.5, ease: 'back.out(2)' }, '-=0.4');
-
-        /* --- Staggered Card Reveals --- */
-        const cardGroups = [
-            '.about-cards-grid .info-card',
-            '.projects-grid .project-card',
-            '.cert-grid .cert-card',
-            '.skills-grid .skill-category',
-            '.stats-grid .stat-item',
+        /* --- Staggered Card Groups Reveal --- */
+        const revealGroups = [
+            { trigger: '.about-editorial-grid', targets: '.about-left-col, .about-edu-list .info-card, .experience-timeline .timeline-item' },
+            { trigger: '.stats-grid', targets: '.stats-grid .stat-item' },
+            { trigger: '.skills-grid', targets: '.skills-grid .skill-category' },
+            { trigger: '.cert-grid', targets: '.cert-grid .cert-card' },
+            { trigger: '.contact-editorial-layout', targets: '.contact-editorial-layout > div' },
         ];
 
-        cardGroups.forEach(selector => {
-            const elements = document.querySelectorAll(selector);
-            if (elements.length === 0) return;
+        revealGroups.forEach(group => {
+            const triggerEl = document.querySelector(group.trigger);
+            if (!triggerEl) return;
 
-            ScrollTrigger.create({
-                trigger: elements[0].parentElement,
-                start: 'top 85%',
-                once: true,
-                onEnter: () => {
-                    gsap.fromTo(elements,
-                        { opacity: 0, y: 35 },
-                        { opacity: 1, y: 0, duration: 0.65, stagger: 0.12, ease: 'power2.out' }
-                    );
-                }
+            const targetEls = document.querySelectorAll(group.targets);
+            if (targetEls.length === 0) return;
+
+            gsap.from(targetEls, {
+                scrollTrigger: {
+                    trigger: triggerEl,
+                    start: 'top 85%',
+                    once: true,
+                },
+                opacity: 0,
+                y: 24,
+                stagger: 0.09,
+                duration: 0.65,
+                ease: 'power2.out',
             });
         });
 
-        /* --- Skill Progress Bars --- */
-        document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-            ScrollTrigger.create({
-                trigger: bar,
-                start: 'top 90%',
-                once: true,
-                onEnter: () => {
-                    const width = bar.getAttribute('data-width');
-                    gsap.to(bar, { width: width + '%', duration: 1.2, ease: 'power2.out' });
-                }
+        /* --- Projects Grid Card Reveals --- */
+        document.querySelectorAll('.project-card').forEach((item) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 88%',
+                    once: true,
+                },
+                opacity: 0,
+                y: 26,
+                duration: 0.6,
+                ease: 'power2.out',
             });
         });
 
@@ -146,40 +170,60 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ======================================
-       4. 3D TILT ON PROJECT CARDS
+       3B. PROJECT CATEGORY FILTERING
     ====================================== */
-    const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-    if (!isTouch && !prefersReducedMotion) {
-        document.querySelectorAll('[data-tilt]').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -6;
-                const rotateY = ((x - centerX) / centerX) * 6;
-                card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-            });
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
 
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    if (filterButtons.length > 0 && projectCards.length > 0) {
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach((b) => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+
+                const visibleCards = [];
+                projectCards.forEach((card) => {
+                    const category = card.getAttribute('data-category');
+                    const match = filter === 'all' || category === filter;
+                    card.classList.toggle('is-hidden', !match);
+                    if (match) visibleCards.push(card);
+                });
+
+                if (typeof gsap !== 'undefined' && !prefersReducedMotion && visibleCards.length > 0) {
+                    gsap.fromTo(
+                        visibleCards,
+                        { opacity: 0, y: 14 },
+                        { opacity: 1, y: 0, stagger: 0.06, duration: 0.35, ease: 'power2.out', clearProps: 'transform' }
+                    );
+                }
+
+                if (typeof ScrollTrigger !== 'undefined') {
+                    ScrollTrigger.refresh();
+                }
             });
         });
     }
 
     /* ======================================
-       5. HERO TYPING EFFECT
+       4. HERO TYPING EFFECT
     ====================================== */
     const roles = [
-        'AI Automation & Full Stack Developer',
-        'Next.js & React Developer',
-        'Flutter & Mobile Developer',
-        'FastAPI & Backend Engineer',
-        'Data Analyst & Python Developer'
+        'Full Stack Developer',
+        'AI Automation Developer',
+        'Next.js, React & Node.js Engineer',
+        'Real-Time WebSockets & CRDT Builder',
+        'Flutter & FastAPI Developer'
     ];
     const typedEl = document.getElementById('typed-text');
-    let roleIdx = 0, charIdx = 0, deleting = false;
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
 
     function runTyping() {
         if (!typedEl) return;
@@ -190,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
             charIdx++;
             if (charIdx === currentRole.length) {
                 deleting = true;
-                setTimeout(runTyping, 1800);
+                setTimeout(runTyping, 2200);
                 return;
             }
         } else {
@@ -201,44 +245,47 @@ document.addEventListener('DOMContentLoaded', () => {
                 roleIdx = (roleIdx + 1) % roles.length;
             }
         }
-        setTimeout(runTyping, deleting ? 50 : 100);
+        setTimeout(runTyping, deleting ? 45 : 85);
     }
     runTyping();
 
     /* ======================================
-       6. STATS COUNTER ANIMATION
+       5. STATS COUNTER ANIMATION
     ====================================== */
     const statNumbers = document.querySelectorAll('.stat-number');
-    const counterObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const el = entry.target;
-                const target = parseInt(el.getAttribute('data-count'), 10);
-                let current = 0;
-                const stepTime = 60;
-                const timer = setInterval(() => {
-                    current += 1;
-                    if (current >= target) {
-                        current = target;
-                        clearInterval(timer);
-                    }
-                    el.textContent = current;
-                }, stepTime);
-                counterObserver.unobserve(el);
-            }
-        });
-    }, { threshold: 0.5 });
-    statNumbers.forEach(num => counterObserver.observe(num));
+    if (statNumbers.length > 0) {
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-count'), 10);
+                    let current = 0;
+                    const stepTime = 60;
+                    const timer = setInterval(() => {
+                        current += 1;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = current;
+                    }, stepTime);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.4 });
+
+        statNumbers.forEach(num => counterObserver.observe(num));
+    }
 
     /* ======================================
-       7. NAVBAR SCROLL EFFECT & ACTIVE SPY
+       6. NAVBAR SCROLL EFFECT & ACTIVE SPY
     ====================================== */
     const header = document.getElementById('header');
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links .nav-link');
 
     function onScrollHandler() {
-        if (window.scrollY > 40) {
+        if (window.scrollY > 30) {
             header.classList.add('scrolled');
         } else {
             header.classList.remove('scrolled');
@@ -247,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Active link spy
         let currentId = '';
         sections.forEach(sec => {
-            const top = sec.offsetTop - 120;
+            const top = sec.offsetTop - 140;
             if (window.scrollY >= top) {
                 currentId = sec.getAttribute('id');
             }
@@ -261,33 +308,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     window.addEventListener('scroll', onScrollHandler, { passive: true });
+    onScrollHandler();
 
     /* ======================================
-       8. SMOOTH SCROLLING FOR NAV ANCHORS
+       7. SMOOTH SCROLLING FOR NAV ANCHORS
     ====================================== */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
+            if (targetId === '#' || targetId === '') return;
             const target = document.querySelector(targetId);
             if (target) {
                 e.preventDefault();
                 if (lenis) {
-                    lenis.scrollTo(target, { offset: -70 });
+                    lenis.scrollTo(target, { offset: -80 });
                 } else {
                     target.scrollIntoView({ behavior: 'smooth' });
                 }
-                const mobileMenu = document.getElementById('mobile-menu');
-                const menuOverlay = document.getElementById('menu-overlay');
-                if (mobileMenu) mobileMenu.classList.remove('active');
-                if (menuOverlay) menuOverlay.classList.remove('active');
-                document.body.style.overflow = '';
+                closeMobileMenu();
             }
         });
     });
 
     /* ======================================
-       9. MOBILE MENU TOGGLE
+       8. MOBILE MENU TOGGLE
     ====================================== */
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -297,12 +341,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeMobileMenu() {
         if (mobileMenu) mobileMenu.classList.remove('active');
         if (menuOverlay) menuOverlay.classList.remove('active');
+        if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
     }
 
     function openMobileMenu() {
         if (mobileMenu) mobileMenu.classList.add('active');
         if (menuOverlay) menuOverlay.classList.add('active');
+        if (hamburger) hamburger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
     }
 
@@ -310,13 +356,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (closeMenu) closeMenu.addEventListener('click', closeMobileMenu);
     if (menuOverlay) menuOverlay.addEventListener('click', closeMobileMenu);
 
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+
     /* ======================================
-       10. BACK TO TOP BUTTON
+       9. BACK TO TOP BUTTON
     ====================================== */
     const backToTop = document.getElementById('back-to-top');
     if (backToTop) {
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 450) {
+            if (window.scrollY > 400) {
                 backToTop.classList.add('visible');
             } else {
                 backToTop.classList.remove('visible');
@@ -331,5 +384,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    /* ======================================
+       10. PAGE VISIBILITY OPTIMIZATION
+    ====================================== */
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            if (lenis) lenis.stop();
+        } else {
+            if (lenis) lenis.start();
+        }
+    });
 
 });
